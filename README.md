@@ -50,6 +50,10 @@ npm run build      # prebuild migrates + seeds, then builds the static site
 npm run preview
 ```
 
+## Filtering games
+
+The home page lets visitors filter the game list by one or more categories (checkboxes, matched with OR) and by publisher (select); the two filters combine with AND. Because the site is statically prerendered, filtering runs client-side in a scoped script in `src/components/GameFilters.astro`. The data helpers `getGames`, `getAllCategories` and `getAllPublishers` in `src/lib/games.ts` provide filtered queries and the filter options.
+
 ## Database
 
 The SQLite database is built from `db/games.csv` — there is no live data to migrate.
